@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>中国象棋 - 本地可运行版</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <h1>中国象棋</h1>
+        <div class="controls">
+          <label>
+            AI 难度
+            <select id="difficulty">
+              <option value="1">1 - 新手</option>
+              <option value="2">2 - 入门</option>
+              <option value="3" selected>3 - 标准</option>
+              <option value="4">4 - 进阶</option>
+              <option value="5">5 - 大师</option>
+            </select>
+          </label>
+          <label>
+            每方时限
+            <select id="timePreset">
+              <option value="180">3 分钟</option>
+              <option value="300" selected>5 分钟</option>
+              <option value="600">10 分钟</option>
+              <option value="1200">20 分钟</option>
+              <option value="1800">30 分钟</option>
+            </select>
+          </label>
+          <label>
+            执棋方
+            <select id="playerSide">
+              <option value="r" selected>执红（先手）</option>
+              <option value="b">执黑（后手）</option>
+            </select>
+          </label>
+          <button id="newGameBtn">新对局</button>
+          <button id="undoBtn">悔棋</button>
+          <button id="reviewBtn">复盘</button>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <section class="side-panel">
+          <div class="timer-card">
+            <div id="blackTimerLabel" class="label">黑方（AI）</div>
+            <div id="blackTimer" class="timer">05:00</div>
+          </div>
+          <div class="timer-card">
+            <div id="redTimerLabel" class="label">红方（你）</div>
+            <div id="redTimer" class="timer active">05:00</div>
+          </div>
+          <div id="status" class="status">红方先行</div>
+          <div id="reviewPanel" class="review-panel hidden">
+            <div id="reviewInfo" class="review-info">复盘 0 / 0</div>
+            <div class="review-actions">
+              <button id="reviewPrevBtn" type="button">上一步</button>
+              <button id="reviewNextBtn" type="button">下一步</button>
+              <button id="reviewExitBtn" type="button">退出复盘</button>
+            </div>
+          </div>
+          <div class="legend">
+            <p>规则包含：</p>
+            <ul>
+              <li>楚河汉界（象不过河）</li>
+              <li>将帅照面判定</li>
+              <li>将军与绝杀</li>
+              <li>超时判负</li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="board-wrap">
+          <canvas id="board" width="720" height="800"></canvas>
+        </section>
+      </main>
+    </div>
+
+    <div id="resultModal" class="result-modal hidden" role="dialog" aria-modal="true">
+      <div class="result-card">
+        <h2 id="resultTitle">对局结束</h2>
+        <p id="resultDesc">红方胜利</p>
+        <button id="resultRestartBtn">再来一局</button>
+      </div>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

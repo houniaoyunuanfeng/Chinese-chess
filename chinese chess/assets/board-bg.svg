@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 800">
+  <defs>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f6d9a7" />
+      <stop offset="100%" stop-color="#d6aa73" />
+    </linearGradient>
+    <pattern id="grain" width="60" height="60" patternUnits="userSpaceOnUse">
+      <path d="M0 20 Q30 0 60 20 M0 50 Q30 30 60 50" fill="none" stroke="#b6844f" stroke-opacity="0.35" />
+    </pattern>
+  </defs>
+  <rect width="720" height="800" fill="url(#wood)" />
+  <rect width="720" height="800" fill="url(#grain)" />
+  <rect x="10" y="10" width="700" height="780" fill="none" stroke="#5d3516" stroke-width="6" />
+  <rect x="22" y="22" width="676" height="756" fill="none" stroke="#7a4b1f" stroke-width="2" />
+  <text x="175" y="405" font-size="52" fill="#7d3f16" font-family="KaiTi, STKaiti, serif" opacity="0.72">Z ³</text>
+  <text x="470" y="405" font-size="52" fill="#7d3f16" font-family="KaiTi, STKaiti, serif" opacity="0.72">I L</text>
+</svg>
